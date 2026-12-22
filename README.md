@@ -58,7 +58,11 @@ Strona będzie dostępna pod adresem `http://localhost:5173`.
 
 1. **Polityka prywatności.** Uzupełnij pola oznaczone `[DO UZUPEŁNIENIA: …]` w `src/pages/PrivacyPage.tsx`, usuń ramkę „Wersja robocza” i zweryfikuj treść z hostingiem.
 2. **Adres strony.** Wpisz go w `VITE_SITE_URL` w pliku `.env`. Bez tego podgląd linku w mediach społecznościowych nie pokaże obrazu.
-3. **Przekierowanie w hostingu.** To aplikacja jednostronicowa, więc serwer musi dla nieznanych ścieżek zwracać `index.html`. Bez tego odświeżenie np. `/tematy/sole` da błąd 404. Netlify: plik `public/_redirects` z linią `/* /index.html 200`. Vercel: reguła `rewrites` w `vercel.json`.
+3. **Przekierowanie w hostingu.** To aplikacja jednostronicowa, więc serwer musi dla nieznanych ścieżek zwracać `index.html`. Bez tego odświeżenie np. `/tematy/sole` da błąd 404. Netlify: plik `public/_redirects` z linią `/* /index.html 200`. Vercel: reguła `rewrites` w `vercel.json`. Na GitHub Pages robi to `404.html`, tworzony przy publikacji.
+
+### GitHub Pages
+
+Każdy push do `main` uruchamia `.github/workflows/pages.yml`: lint, testy, build i publikację. Adres i ścieżkę bazową (`VITE_SITE_URL`, `BASE_PATH`) ustawia ten plik. Przy własnej domenie zmień je tam na adres domeny i `/`.
 
 Tytuły i opisy podstron ustawia JavaScript. Roboty, które go nie wykonują (np. podglądy linków w komunikatorach), zobaczą metadane strony głównej z `index.html`.
 
