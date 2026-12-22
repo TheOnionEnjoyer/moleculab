@@ -62,7 +62,7 @@ Strona będzie dostępna pod adresem `http://localhost:5173`.
 
 ### GitHub Pages
 
-Każdy push do `main` uruchamia `.github/workflows/pages.yml`: lint, testy, build i publikację. Adres i ścieżkę bazową (`VITE_SITE_URL`, `BASE_PATH`) ustawia ten plik. Przy własnej domenie zmień je tam na adres domeny i `/`.
+Każdy push do `main` uruchamia `.github/workflows/pages.yml`: lint, testy, build i publikację. Adres i ścieżkę bazową (`VITE_SITE_URL`, `BASE_PATH`) ustawia ten plik. Domena `moleculab.pl` jest ustawiona w Settings → Pages, a jej rekordy DNS w home.pl: cztery rekordy A na GitHub Pages i CNAME `www` na `theonionenjoyer.github.io`.
 
 Tytuły i opisy podstron ustawia JavaScript. Roboty, które go nie wykonują (np. podglądy linków w komunikatorach), zobaczą metadane strony głównej z `index.html`.
 

@@ -21,8 +21,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     env:
-      BASE_PATH: /moleculab/
-      VITE_SITE_URL: https://theonionenjoyer.github.io/moleculab
+      BASE_PATH: /
+      VITE_SITE_URL: https://moleculab.pl
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
