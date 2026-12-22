@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Red Hat Display Variable', 'Segoe UI', sans-serif;
+  --font-sans: 'Red Hat Text Variable', 'Segoe UI', sans-serif;
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+
+  /* Paleta marki */
+  --color-brand: #134b7c;
+  --color-navy: #0b3455;
+  --color-sky: #daf0fd;
+  --color-mist: #f2f9fd;
+  --color-line: #dceaf3;
+  --color-steel: #647d91;
+  --color-success: #2d9169;
+  --color-error: #d85c5c;
+
+  /* Odcienie pochodne: tekst i stany o kontraście zgodnym z WCAG AA */
+  --color-slate: #4c6579;
+  --color-bond: #8fc6e6;
+  --color-atom: #4f8fbe;
+  --color-success-ink: #1d6b4c;
+  --color-success-soft: #e8f5ef;
+  --color-error-ink: #a33a3a;
+  --color-error-soft: #fcefef;
+
+  --tracking-tight: -0.012em;
+
+  --radius-control: 10px;
+  --radius-card: 14px;
+  --radius-panel: 22px;
+
+  --shadow-lift: 0 10px 28px -14px rgb(11 52 85 / 0.28);
+  --shadow-soft: 0 1px 2px rgb(11 52 85 / 0.06);
+
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  --animate-page: page-in 0.35s var(--ease-out-soft) both;
+  --animate-drift: drift 9s ease-in-out infinite;
+  --animate-molecule: molecule-in 0.5s var(--ease-out-soft) both;
+  --animate-loading: loading 1.1s ease-in-out infinite;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes drift {
+  50% {
+    transform: translateY(-8px) rotate(1.2deg);
+  }
+}
+@keyframes molecule-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+@keyframes loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(350%);
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-navy antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-navy;
+    text-wrap: balance;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-atom);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  main:focus,
+  h1:focus,
+  h2:focus {
+    outline: none;
+  }
+  ::selection {
+    background: var(--color-bond);
+  }
+  input[type='search']::-webkit-search-cancel-button {
+    display: none;
+  }
+}
+
+@utility shell {
+  width: 100%;
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Zapis chemiczny i matematyczny */
+@layer components {
+  .chem sub,
+  .chem sup {
+    font-size: 0.72em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  .chem sub {
+    bottom: -0.28em;
+  }
+  .chem sup {
+    top: -0.48em;
+  }
+  .chem-stack {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: right;
+    font-size: 0.68em;
+    line-height: 1.12;
+    margin-right: 0.08em;
+  }
+  .chem-frac {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin-inline: 0.2em;
+    line-height: 1.35;
+  }
+  .chem-frac > :first-child {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 0.3em 0.12em;
+  }
+  .chem-frac > :last-child {
+    padding: 0.12em 0.3em 0;
+  }
+  .chem-arrow {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: 0.02em;
+    margin-inline: 0.35em;
+    line-height: 1;
+  }
+  .chem-arrow > small {
+    font-size: 0.62em;
+    line-height: 1.1;
+    padding-inline: 0.3em;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s var(--ease-out-soft),
+      transform 0.6s var(--ease-out-soft);
+  }
+  .reveal[data-visible='true'] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

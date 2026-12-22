@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -6 264 264" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">MolecuLab — symbol molekularny</title>
+  <desc id="desc">Granatowy symbol czterech połączonych atomów z jasnoniebieskimi refleksami.</desc>
+
+  <!-- Wiązania — umieszczone pod atomami -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M69 70 L94 96" stroke="#FFFFFF" stroke-width="12"/>
+    <path d="M69 70 L94 96" stroke="#C8E8F8" stroke-width="5"/>
+
+    <path d="M80 185 L96 161" stroke="#FFFFFF" stroke-width="12"/>
+    <path d="M80 185 L96 161" stroke="#C8E8F8" stroke-width="5"/>
+
+    <path d="M163 127 H184" stroke="#FFFFFF" stroke-width="15"/>
+    <path d="M163 127 H184" stroke="#C8E8F8" stroke-width="8"/>
+  </g>
+
+  <!-- Górny atom -->
+  <circle cx="48" cy="47" r="34" fill="#134B7C" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M35 23 C43 18 53 17 61 19" stroke="#D8F1FD" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Dolny atom -->
+  <circle cx="59" cy="211" r="34" fill="#134B7C" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M43 193 C47 188 53 185 60 184" stroke="#D8F1FD" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Prawy atom -->
+  <circle cx="216" cy="127" r="34" fill="#134B7C" stroke="#FFFFFF" stroke-width="5"/>
+  <path d="M199 110 C204 105 211 103 218 103" stroke="#D8F1FD" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Centralny atom -->
+  <circle cx="119" cy="127" r="47" fill="#134B7C" stroke="#FFFFFF" stroke-width="6"/>
+  <path d="M98 103 C104 96 114 92 124 92" stroke="#D8F1FD" stroke-width="6" stroke-linecap="round"/>
+</svg>
