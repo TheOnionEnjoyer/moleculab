@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           <PolicySection title="Statystyki odwiedzin">
             <p>
               Żeby wiedzieć, które materiały są przydatne, liczymy odwiedziny za pomocą GoatCounter. Widzimy zbiorcze
-              liczby: otwierane podstrony, źródła wejść, przeglądarki, systemy, języki, szerokości ekranu i przybliżone
+              liczby: otwierane podstrony, źródła wejść, przeglądarki, systemy, szerokości ekranu i przybliżone
               lokalizacje. Nie wysyłamy haseł wpisanych w wyszukiwarkę ani wyników quizów.
             </p>
             <p>
