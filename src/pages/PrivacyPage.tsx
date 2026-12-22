@@ -16,20 +16,42 @@ const linkClass = 'font-medium text-brand underline underline-offset-4 hover:tex
 const CONTACT_EMAIL = 'ceglarzmaja@gmail.com'
 
 export default function PrivacyPage() {
-  usePageMeta('Polityka prywatności', 'MolecuLab nie zakłada kont, nie zbiera danych użytkowników i nie używa plików cookie.')
+  usePageMeta('Polityka prywatności', 'MolecuLab nie wymaga konta, nie używa plików cookie i prowadzi tylko zbiorcze statystyki odwiedzin.')
 
   return (
     <>
       <PageHeader
         title="Polityka prywatności"
-        lead="W skrócie: nie zakładasz konta, nie zbieramy Twoich danych i nie śledzimy Cię."
+        lead="W skrócie: nie zakładasz konta, nie używamy plików cookie, a odwiedziny liczymy tylko zbiorczo."
       />
       <div className="shell py-14">
         <div className="max-w-[44rem] space-y-11 text-[1.06rem] leading-relaxed">
-          <PolicySection title="Nie zbieramy danych">
+          <PolicySection title="Bez kont i plików cookie">
             <p>
-              MolecuLab nie ma kont, formularzy, newslettera ani bazy użytkowników. Nie korzystamy z narzędzi
-              analitycznych ani reklamowych, a strona nie zapisuje plików cookie.
+              MolecuLab nie ma kont, formularzy, newslettera ani bazy użytkowników. Nie wyświetlamy reklam,
+              a strona nie zapisuje plików cookie.
+            </p>
+          </PolicySection>
+
+          <PolicySection title="Statystyki odwiedzin">
+            <p>
+              Żeby wiedzieć, które materiały są przydatne, liczymy odwiedziny za pomocą GoatCounter. Widzimy zbiorcze
+              liczby: otwierane podstrony, źródła wejść, przeglądarki, systemy, języki, szerokości ekranu i przybliżone
+              lokalizacje. Nie wysyłamy haseł wpisanych w wyszukiwarkę ani wyników quizów.
+            </p>
+            <p>
+              GoatCounter nie zapisuje adresów IP. Używa ich do ustalenia przybliżonej lokalizacji i najwyżej przez 8
+              godzin trzyma w pamięci serwera, żeby nie liczyć tej samej wizyty wiele razy. Serwery działają w Niemczech
+              i Finlandii. Szczegóły opisuje{' '}
+              <a
+                href="https://www.goatcounter.com/help/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
+              >
+                polityka prywatności GoatCounter
+              </a>{' '}
+              (po angielsku).
             </p>
           </PolicySection>
 

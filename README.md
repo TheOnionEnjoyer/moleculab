@@ -4,7 +4,7 @@ Strona edukacyjna, która pomaga uczniom liceum i technikum zrozumieć chemię, 
 
 ## Cel projektu
 
-MolecuLab zbiera w jednym miejscu uporządkowane materiały z chemii i quizy, które od razu wyjaśniają odpowiedzi. Strona działa w całości w przeglądarce: nie wymaga konta, nie ma backendu i nie śledzi użytkowników.
+MolecuLab zbiera w jednym miejscu uporządkowane materiały z chemii i quizy, które od razu wyjaśniają odpowiedzi. Strona działa w całości w przeglądarce: nie wymaga konta, nie ma backendu i nie używa plików cookie.
 
 ## Dla kogo
 
@@ -128,6 +128,10 @@ Wyszukiwanie odbywa się lokalnie, bez zewnętrznej usługi (`lib/search.ts`).
 ## Dane zapisywane lokalnie
 
 Strona korzysta z jednego klucza `localStorage`: `moleculab:postepy`. Zawiera on najlepsze wyniki, niedokończone podejścia i listę przerobionych tematów. React Router przechowuje dodatkowo pozycję przewinięcia w `sessionStorage`. Aplikacja nie wysyła tych danych i nie używa plików cookie. Postępy można usunąć przyciskiem na stronie polityki prywatności.
+
+## Statystyki
+
+`lib/analytics.ts` wysyła do GoatCounter (`moleculab.goatcounter.com`) ścieżkę podstrony, jej tytuł, źródło wejścia i szerokość ekranu. Działa tylko pod `https://moleculab.pl`. Parametry adresu, w tym hasła z wyszukiwarki, nie są wysyłane.
 
 ## Testy
 

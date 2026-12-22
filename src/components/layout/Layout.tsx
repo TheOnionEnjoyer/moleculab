@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, ScrollRestoration, useLocation, useNavigation } from 'react-router'
+import { countPageview } from '@/lib/analytics'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -15,6 +16,8 @@ export function Layout() {
     previousPath.current = pathname
     mainRef.current?.focus({ preventScroll: true })
   }, [pathname])
+
+  useEffect(() => countPageview(pathname), [pathname])
 
   return (
     <div className="flex min-h-dvh flex-col">
